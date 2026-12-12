@@ -1,0 +1,8 @@
+/_output/
+/.quarto/
+*_files/
+*.html
+.DS_Store
+.agent-shell/
+
+**/*.quarto_ipynb
