@@ -93,6 +93,44 @@
       deckTitle.parentNode.insertBefore(wave, deckTitle);
     }
 
+    // ---- Contents slide (`toc: true`) ------------------------------------------
+    // Rebuild Quarto's list from the theme's own sections, so it matches the
+    // section numerals and mode-line, includes `{.section-slide}` sections, and
+    // shows each section's one-line description (the text under its heading).
+    var tocNav = reveal.querySelector(".slides section#TOC nav[role='doc-toc']");
+    if (tocNav && sections.length && !tocNav.querySelector(".wp-toc")) {
+      var list = el("ol", "wp-toc" + (sections.length > 8 ? " is-long" : "") +
+                          (cfg.sectionNumbers ? "" : " no-numbers"));
+      sections.forEach(function (section, k) {
+        var item = el("li", "wp-toc-item");
+        var a = el("a", "wp-toc-link");
+        // Reveal handles in-slide links itself, and a bare "#" means "go to the
+        // first slide", so give id-less sections an id to link to.
+        if (!section.id) section.id = "wp-section-" + (k + 1);
+        a.href = "#/" + section.id;
+        a.addEventListener("click", function (event) {
+          event.preventDefault();
+          var idx = Reveal.getIndices(section);
+          Reveal.slide(idx.h, idx.v);
+        });
+        if (cfg.sectionNumbers) {
+          a.appendChild(el("span", "wp-toc-num", (k + 1 < 10 ? "0" : "") + (k + 1)));
+        }
+        var text = el("span", "wp-toc-text");
+        text.appendChild(el("span", "wp-toc-title", title(section)));
+        var blurb = section.querySelector(":scope > p");
+        if (blurb && blurb.textContent.trim()) {
+          text.appendChild(el("span", "wp-toc-desc", blurb.textContent.trim()));
+        }
+        a.appendChild(text);
+        item.appendChild(a);
+        list.appendChild(item);
+      });
+      var quartoList = tocNav.querySelector(":scope > ul");
+      if (quartoList) quartoList.replaceWith(list);
+      else tocNav.appendChild(list);
+    }
+
     // ---- Code-block language labels ----------------------------------------------
     var notLang = ["sourceCode", "code-with-copy", "number-lines", "code-annotation-code", "numberSource"];
     reveal.querySelectorAll("pre.sourceCode").forEach(function (pre) {

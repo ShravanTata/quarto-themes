@@ -124,6 +124,12 @@ format:
 Sections are `# Title` slides and any `## Title {.section-slide}`. The mode-line is
 hidden on the title and closing slides.
 
+**Contents slide** (`toc: true`): sections are listed as `01 Introduction`,
+`02 Biomechanics`, … with numerals matching the section slides. Each section's
+one-line description (the text under its heading) is shown faded beneath it. Entries are
+clickable, `{.section-slide}` sections are included, and more than eight sections flow into
+two columns. With `section-numbers: false` the numbers are dropped.
+
 **PDF export** (open the deck with `?print-pdf` and print): each page gets a static
 footer, `■ Talk title ┊ §2 Section` on the left and `n / N` on the right. The
 section links are left out because they can't work on paper.
