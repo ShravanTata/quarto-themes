@@ -6,3 +6,5 @@
 .agent-shell/
 
 **/*.quarto_ipynb
+__pycache__/
+*.pyc

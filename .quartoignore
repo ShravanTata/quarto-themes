@@ -1,0 +1,12 @@
+# Files `quarto use template ShravanTata/quarto-themes` should NOT copy into a
+# new project: it should get only template.qmd and _extensions/.
+_quarto.yml
+index.qmd
+examples/
+_output/
+.quarto/
+assets/
+.github/
+tools/
+.gitignore
+README.md

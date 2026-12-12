@@ -1,0 +1,39 @@
+title: Waveparticle
+author: ShravanTata
+version: 0.1.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    revealjs:
+      theme: [default, waveparticle.scss]
+      filters: [waveparticle.lua]
+      title-logo: cat
+      theme-mode: light
+      theme-toggle: true
+      mode-line: true
+      section-nav: false
+      section-numbers: true
+      width: 1600
+      height: 900
+      margin: 0.08
+      slide-number: c/t
+      show-slide-number: all
+      transition: fade
+      transition-speed: fast
+      hash-type: number
+      code-line-numbers: false
+      highlight-style: leuven.theme   # dark mode switches to Catppuccin Mocha via CSS
+      html-math-method: mathml   # TeX -> MathML at render time: no MathJax, no network
+      menu: true
+    pptx:
+      # Built by tools/build_pptx_reference.py: palette, IBM Plex Sans,
+      # waveparticle layouts. For dark slides set
+      # reference-doc: _extensions/waveparticle/waveparticle-dark.pptx
+      reference-doc: waveparticle.pptx
+      filters: [waveparticle.lua]
+      slide-level: 2          # as in Reveal; Pandoc would otherwise guess 1 for decks
+                              # whose section slides have text under the `#` heading
+      monofont: "JetBrains Mono"
+      # Leuven code colours (with the dark reference doc use
+      # highlight-style: _extensions/waveparticle/catppuccin-mocha.theme)
+      highlight-style: leuven.theme

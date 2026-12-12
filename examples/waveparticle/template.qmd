@@ -1,0 +1,141 @@
+---
+title: "Waveparticle"
+subtitle: "A minimal Reveal.js theme for Quarto"
+author:
+  - name: Shravan Tata Ramalingasetty
+    affiliation: Your Institution
+date: today
+format:
+  waveparticle-revealjs:
+    toc: true
+    toc-depth: 1
+    toc-title: Contents
+    short-title: "Waveparticle"
+    section-nav: true
+  waveparticle-pptx:
+    toc: true
+    toc-depth: 1
+    toc-title: Contents
+---
+
+# Text and layout
+
+## Colour carries meaning
+
+- [Salient]{.salient}: what matters, such as links, key terms and results
+- [Popout]{.popout}: the one thing to remember, or [highlight it]{.highlight}
+- [Critical]{.critical}: warnings, caveats, limitations
+- [Faded]{.faded}: asides, citations, secondary detail
+- **Strong**: weight only, no colour
+
+::: {.fragment}
+Fragments fade in as usual.
+:::
+
+## Two columns
+
+:::: {.columns}
+::: {.column width="50%"}
+### Left
+
+Some text on the left with a **bold** word and `inline code`.
+:::
+::: {.column width="50%"}
+### Right
+
+> A blockquote gets an accent bar and a soft background.
+:::
+::::
+
+# Code and data
+
+## Code
+
+```python
+import numpy as np
+
+def softmax(x: np.ndarray) -> np.ndarray:
+    z = np.exp(x - x.max())
+    return z / z.sum()
+```
+
+## Maths
+
+Inline maths sits in the text: $r = 0.94$, $\alpha \sim \mathcal{N}(0, \sigma^2)$.
+
+$$
+\tau_i = \sum_{j=1}^{n} J_{ij}^{\top} F_j + \int_0^T k\,\dot{\theta}(t)\,dt
+$$
+
+[Rendered to MathML at build time in IBM Plex Math: no MathJax, no network.]{.faded}
+
+## Figures follow the theme
+
+![](figures/tailbeat.png){.themed}
+
+## Matplotlib style
+
+```python
+import sys
+sys.path.insert(0, "_extensions/waveparticle/matplotlib")
+import waveparticle_mpl
+
+waveparticle_mpl.use("light")                    # style + bundled Plex fonts
+c = waveparticle_mpl.colors("light")             # c.salient, c.popout, c.faded, ...
+
+waveparticle_mpl.save_themed(plot, "figures/speed.png", pass_mode=True)
+# -> speed-light.png + speed-dark.png
+```
+
+In the slide: `![](figures/speed.png){.themed}`, which swaps with **D**.
+
+## Table
+
+| Model   | Params | Accuracy |
+|---------|-------:|---------:|
+| Small   |   10 M |    81.2% |
+| Medium  |  100 M |    86.7% |
+| Large   |    1 B |    90.4% |
+
+## Callouts
+
+::: {.callout-note}
+A thin rule and a small title in the role colour: no fill, no icon.
+:::
+
+::: {.callout-warning}
+## Warnings use popout
+`important` uses critical; `note` and `tip` use salient.
+:::
+
+## Theme features {.section-slide}
+
+## Light and dark
+
+Press **D** (or the button bottom-left) to switch modes.
+
+- Default mode: `theme-mode: light | dark | auto`
+- Hide the button: `theme-toggle: false`
+- [You are viewing light mode.]{.light-only}[You are viewing dark mode.]{.dark-only}
+
+## The mode-line
+
+The footer is an Emacs-style status line: deck label and current section
+on the left, section links and slide count on the right.
+
+- `mode-line: false` restores the plain footer
+- `section-nav: true` adds the section links ([needs]{.faded} `toc: true` [for Contents]{.faded})
+- `section-numbers: false` drops the §-labels
+- `short-title:` sets the label (default: footer, then title)
+
+## {.statement}
+
+One big idea per slide.
+
+## Thank you {.closing}
+
+Questions?
+
+> Human nature is like water. It takes the shape of its container.
+>
+> — Wallace Stevens

@@ -1,0 +1,1082 @@
+/*-- scss:defaults --*/
+
+// Fonts are bundled in `fonts/` and loaded by waveparticle.lua as an HTML dependency,
+// so decks never fetch anything from the network.
+
+// ---- Palettes -------------------------------------------------------------
+// Semantic roles, after Nicolas Rougier's nano faces. Colour carries meaning:
+//   ink       default text
+//   salient   what matters: links, bullets, title bars, `.salient`
+//   popout    the one thing to remember: `.popout`, `.highlight`
+//   critical  warnings and caveats: `.critical`
+//   faded     asides, secondary text, footer: `.faded`
+//   subtle    background tint: code, quotes, panels, `.subtle`
+//   border    rules and outlines
+//   code      inline code text
+// Emitted as CSS custom properties (see `scss:rules`) so light/dark can be
+// switched at runtime. The SCSS variables below only seed Quarto/Reveal's
+// compiled defaults with the light palette.
+$wp-light: (
+  "bg":       #fcfcfb,  // warm paper
+  "ink":      #2b2b2b,  // 13.8:1 on bg
+  "salient":  #2670c8,  // website blue, deepened to 4.8:1
+  "popout":   #bb4c16,  // burnt orange from the cat's stripes, 4.9:1
+  "critical": #c92a2a,  // red, 5.3:1
+  "faded":    #6b7280,  // 4.7:1
+  "subtle":   #f1f1ef,
+  "border":   #e6e5e0,
+  "code":     #1f5fb0,  // 6.2:1
+  "heading":  #2b2b2b,
+);
+
+// Catppuccin Mocha on a near-black base, as in the Emacs config.
+// All roles are 6.6:1 or better on bg.
+$wp-dark: (
+  "bg":       #11111b,
+  "ink":      #cdd6f4,
+  "salient":  #89b4fa,
+  "popout":   #fab387,
+  "critical": #f38ba8,
+  "faded":    #9399b2,
+  "subtle":   #1e1e2e,
+  "border":   #313244,
+  "code":     #89dceb,
+  "heading":  #cdd6f4,
+);
+
+$wp-ink: map-get($wp-light, "ink");
+$wp-muted: map-get($wp-light, "faded");
+$wp-accent: map-get($wp-light, "salient");
+$wp-surface: map-get($wp-light, "subtle");
+$wp-border: map-get($wp-light, "border");
+
+// ---- Base -----------------------------------------------------------------
+$body-bg: map-get($wp-light, "bg");
+$body-color: $wp-ink;
+$text-muted: $wp-muted;
+$primary: $wp-accent;
+$link-color: $wp-accent;
+$selection-bg: lighten($wp-accent, 35%);
+$border-color: $wp-border;
+$border-radius: 6px;
+
+// ---- Typography -----------------------------------------------------------
+$font-family-sans-serif: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+$presentation-font-size-root: 36px;
+$presentation-line-height: 1.4;
+
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $wp-ink;
+$presentation-heading-font-weight: 600;
+$presentation-heading-letter-spacing: -0.01em;
+$presentation-h1-font-size: 2.4em;
+$presentation-h2-font-size: 1.5em;
+$presentation-h3-font-size: 1.15em;
+
+$presentation-list-bullet-color: $wp-accent;
+$presentation-title-slide-text-align: left;
+
+// ---- Code -----------------------------------------------------------------
+$code-block-bg: $wp-surface;
+$code-block-border-color: $wp-border;
+$code-block-font-size: 0.6em;
+$code-color: map-get($wp-light, "code");
+$code-bg: $wp-surface;
+
+$table-border-color: $wp-border;
+
+/*-- scss:rules --*/
+
+// ---- Colour modes ---------------------------------------------------------
+// `html.wp-dark` / `html.wp-light` are set by waveparticle-mode.js.
+@mixin wp-palette($palette) {
+  @each $name, $value in $palette {
+    --wp-#{$name}: #{$value};
+  }
+  --wp-selection: #{rgba(map-get($palette, "salient"), 0.25)};
+}
+
+:root,
+html.wp-light {
+  @include wp-palette($wp-light);
+  color-scheme: light;
+}
+
+html.wp-dark {
+  @include wp-palette($wp-dark);
+  color-scheme: dark;
+}
+
+// ---- Palette presets from reveal.js's built-in themes ----------------------
+// `palette-light: solarized` / `palette-dark: moon` (see waveparticle.lua).
+// Colours are taken from Quarto's theme files: background, text, headings
+// and links; themes with their own accents also set popout and critical.
+// The rest (faded, subtle, border) are mixed from text and background, and
+// fonts, layout and features stay waveparticle's.
+$wp-presets-light: (
+  "beige":     ("bg": #f7f3de, "ink": #333333, "salient": #8b743d),
+  "default":   ("bg": #ffffff, "ink": #222222, "salient": #2a76dd),
+  "serif":     ("bg": #f0f1eb, "ink": #000000, "heading": #383d3d, "salient": #51483d),
+  "simple":    ("bg": #ffffff, "ink": #000000, "salient": #00008b),
+  "sky":       ("bg": #f7fbfc, "ink": #333333, "salient": #3b759e),
+  "solarized": ("bg": #fdf6e3, "ink": #657b83, "heading": #586e75, "salient": #268bd2,
+                "popout": #cb4b16, "critical": #dc322f),
+);
+
+$wp-presets-dark: (
+  "blood":   ("bg": #222222, "ink": #eeeeee, "salient": #aa2233),
+  "dark":    ("bg": #191919, "ink": #ffffff, "salient": #42affa),
+  "dracula": ("bg": #282a36, "ink": #f8f8f2, "heading": #bd93f9, "salient": #ff79c6,
+              "popout": #ffb86c, "critical": #ff5555),
+  "league":  ("bg": #2b2b2b, "ink": #eeeeee, "salient": #13daec),
+  "moon":    ("bg": #002b36, "ink": #93a1a1, "heading": #eee8d5, "salient": #268bd2,
+              "popout": #cb4b16, "critical": #dc322f),
+  "night":   ("bg": #111111, "ink": #eeeeee, "salient": #e7ad52),
+);
+
+@function wp-preset($preset, $base) {
+  $bg: map-get($preset, "bg");
+  $ink: map-get($preset, "ink");
+  $salient: map-get($preset, "salient");
+  @return map-merge($base, (
+    "bg":       $bg,
+    "ink":      $ink,
+    "heading":  if(map-has-key($preset, "heading"), map-get($preset, "heading"), $ink),
+    "salient":  $salient,
+    "popout":   if(map-has-key($preset, "popout"), map-get($preset, "popout"), map-get($base, "popout")),
+    "critical": if(map-has-key($preset, "critical"), map-get($preset, "critical"), map-get($base, "critical")),
+    "faded":    mix($ink, $bg, 70%),
+    "subtle":   mix($ink, $bg, 6%),
+    "border":   mix($ink, $bg, 18%),
+    "code":     $salient,
+  ));
+}
+
+@each $name, $preset in $wp-presets-light {
+  html[data-wp-light="#{$name}"]:not(.wp-dark) {
+    @include wp-palette(wp-preset($preset, $wp-light));
+  }
+}
+
+@each $name, $preset in $wp-presets-dark {
+  html[data-wp-dark="#{$name}"].wp-dark {
+    @include wp-palette(wp-preset($preset, $wp-dark));
+  }
+}
+
+// Route Reveal's and Quarto's own colour variables through the palette.
+:root {
+  --r-background-color: var(--wp-bg);
+  --r-main-color: var(--wp-ink);
+  --r-heading-color: var(--wp-heading);
+  --r-link-color: var(--wp-salient);
+  --r-link-color-hover: var(--wp-salient);
+  --r-selection-background-color: var(--wp-selection);
+  --r-selection-color: var(--wp-ink);
+  --quarto-body-color: var(--wp-ink);
+  --quarto-border-color: var(--wp-border);
+}
+
+.reveal-viewport {
+  background: var(--wp-bg);
+  transition: background-color 0.2s ease;
+}
+
+.reveal {
+  color: var(--wp-ink);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  color: var(--wp-heading);
+}
+
+.reveal a {
+  color: var(--wp-salient);
+}
+
+.reveal li::marker {
+  color: var(--wp-salient);
+}
+
+// ---- Slide titles: a full-width hairline under the title -------------------
+// Quiet and editorial; it pairs with the mode-line rule at the bottom, so each
+// slide is framed top and bottom, and keeps colour for meaning.
+@mixin wp-title-rule {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 0.3em;
+  // A faint version of the heading colour, so the rule shows on any
+  // background, including tinted section slides.
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.reveal .slide > h2 {
+  margin-bottom: 0.7em;
+
+  &::after {
+    @include wp-title-rule;
+  }
+}
+
+// Contents slide (`toc: true`) gets the same title treatment
+.reveal #TOC #toc-title {
+  margin-bottom: 0.7em;
+
+  &::after {
+    @include wp-title-rule;
+  }
+}
+
+// No accent bar on untitled slides (e.g. `## {.statement}`)
+.reveal .slide > h2:empty::after,
+.reveal .slide.statement > h2::after {
+  display: none;
+}
+
+// Title motif: a small wave (an inline SVG added by waveparticle-deck.js,
+// after the waves in the logo), or with `title-motif: bar` the straight bar.
+.reveal .wp-title-wave {
+  display: block;
+  width: 140px;
+  height: 18px;
+  margin: 0 0 0.55em;
+  overflow: visible;
+  color: var(--wp-salient);
+}
+
+html.wp-motif-bar .reveal #title-slide .title::before,
+html.wp-motif-bar .reveal section.quarto-title-block .title::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 0.6em;
+  background: var(--wp-salient);
+}
+
+// ---- Title slide ----------------------------------------------------------
+.reveal #title-slide,
+.reveal section.quarto-title-block {
+  text-align: left;
+
+  .title {
+    font-size: 2.2em;
+    line-height: 1.1;
+    margin-bottom: 0.3em;
+  }
+
+  .subtitle {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--wp-faded);
+    margin-bottom: 1.5em;
+  }
+
+  // Authors in a row, each with a small faded affiliation; the date in mono.
+  .quarto-title-authors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 1.6em;
+    row-gap: 0.5em;
+  }
+
+  .quarto-title-author {
+    padding-left: 0;
+  }
+
+  .quarto-title-author-name {
+    font-weight: 600;
+    font-size: 0.95em;
+    line-height: 1.25;
+  }
+
+  .quarto-title-affiliation {
+    margin: 0.1em 0 0;
+    font-size: 0.75em;
+    line-height: 1.3;
+    color: var(--wp-faded);
+  }
+
+  .date {
+    margin-top: 1.4em;
+    font-family: $font-family-monospace;
+    font-size: 0.6em;
+    letter-spacing: 0.03em;
+    color: var(--wp-faded);
+  }
+}
+
+// ---- Typography details ---------------------------------------------------
+// Even out multi-line titles, and avoid one-word last lines in text.
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal .title,
+.reveal .subtitle {
+  text-wrap: balance;
+}
+
+.reveal p,
+.reveal li,
+.reveal figcaption {
+  text-wrap: pretty;
+}
+
+// Narrow columns: hyphenate to soften the ragged right edge (needs the
+// document language, which Quarto sets). Code is never hyphenated.
+.reveal .columns .column :is(p, li) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+.reveal code {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+// ---- Code-block language label (like org-mode's #+begin_src python) --------
+// The label comes from waveparticle-deck.js; it gives way to the copy button.
+.reveal pre.sourceCode[data-wp-lang] {
+  position: relative;
+
+  &::before {
+    content: attr(data-wp-lang);
+    position: absolute;
+    top: 0.45em;
+    right: 0.8em;
+    z-index: 1;
+    font-family: $font-family-monospace;
+    font-size: 0.8em;
+    letter-spacing: 0.04em;
+    color: var(--wp-faded);
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+}
+
+.reveal div.sourceCode:hover pre.sourceCode[data-wp-lang]::before,
+.reveal .code-copy-outer-scaffold:hover pre.sourceCode[data-wp-lang]::before {
+  opacity: 0;
+}
+
+// ---- Maths (MathML, rendered at build time) ------------------------------
+.reveal math {
+  font-family: "IBM Plex Math", math;
+  font-size: 1.05em;
+}
+
+.reveal math[display="block"] {
+  margin: 0.6em 0;
+}
+
+// ---- Logo -----------------------------------------------------------------
+// Title slide: logo on the right, vertically centred on the title block.
+.reveal .wp-logo-title {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: auto;
+  margin: 0;
+}
+
+// The cat's black outlines need a light ground in dark mode.
+html.wp-dark .reveal .wp-logo {
+  background: map-get($wp-light, "bg");
+  border-radius: 50%;
+}
+
+// Keep long titles clear of the logo.
+// (A max-width on the children rather than padding on the slide, because
+// reveal.js's print layout resets slide padding.)
+.reveal .quarto-title-block.has-wp-logo > :not(.wp-logo),
+.reveal #title-slide.has-wp-logo > :not(.wp-logo) {
+  max-width: calc(100% - 340px);
+}
+
+// Closing slide: `## Thank you {.closing}`, centred with the logo above.
+.reveal .slide.closing {
+  text-align: center;
+
+  > h2 {
+    font-size: $presentation-h1-font-size * 0.8;
+
+    &::after {
+      display: none;   // the logo and centring set the closing slide apart
+    }
+  }
+
+  p {
+    color: var(--wp-faded);
+  }
+}
+
+// A quote on the closing slide, as on the website: a soft rounded box,
+// centred, with the attribution (a second paragraph) faded.
+.reveal .slide.closing blockquote {
+  width: auto;
+  max-width: 70%;
+  margin: 1.2em auto 0;
+  padding: 0.9em 1.4em;
+  border: none;
+  border-radius: 14px;
+  background: var(--wp-subtle);
+  box-shadow: none;
+  text-align: center;
+  font-size: 0.75em;
+  font-style: normal;
+  color: var(--wp-ink);
+
+  p {
+    margin: 0.2em 0;
+  }
+
+  p + p {
+    font-size: 0.85em;
+    color: var(--wp-faded);
+  }
+}
+
+.reveal .wp-logo-closing {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 0 auto 0.6em;
+}
+
+// ---- Section slides --------------------------------------------------------
+// `# Title` slides, or any `## Title {.section-slide}`.
+.reveal .slide.section-slide > h2 {
+  font-size: $presentation-h1-font-size;
+  margin-bottom: 0;
+}
+
+.reveal section.slide.level1 h1::after,
+.reveal .slide.section-slide > h2::after {
+  @include wp-title-rule;
+  margin-top: 0.25em;
+}
+
+// With a section numeral, stop the rule short of it instead of running
+// through the digits. (The numeral is ~3em wide at the heading's size.)
+.reveal section.slide.level1.has-wp-numeral h1::after,
+.reveal .slide.section-slide.has-wp-numeral > h2::after {
+  width: calc(100% - 3.9em);
+}
+
+// ---- Lists & images ---------------------------------------------------------
+.reveal ul li,
+.reveal ol li {
+  margin-bottom: 0.25em;
+}
+
+// Keep figures inside the slide (900px tall, minus title and footer).
+$wp-image-max-height: 700px;
+.reveal .slide img {
+  max-height: $wp-image-max-height;
+}
+
+// ---- Text helpers ---------------------------------------------------------
+.reveal .salient { color: var(--wp-salient); }
+.reveal .popout { color: var(--wp-popout); }
+.reveal .critical { color: var(--wp-critical); font-weight: 600; }
+.reveal .faded { color: var(--wp-faded); }
+.reveal .subtle { background: var(--wp-subtle); padding: 0 0.2em; border-radius: 3px; }
+
+// Aliases kept for older decks.
+.reveal .accent { color: var(--wp-salient); }
+.reveal .accent-2 { color: var(--wp-popout); }
+.reveal .muted { color: var(--wp-faded); }
+.reveal .highlight {
+  background: linear-gradient(
+    transparent 60%,
+    color-mix(in srgb, var(--wp-popout) 35%, transparent) 60%
+  );
+}
+
+.reveal strong { font-weight: 600; }
+
+// Large standalone statement: `## {.statement}` or `::: {.statement}`
+.reveal .statement,
+.reveal .slide.statement p {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+// ---- Author slide backgrounds in dark mode -------------------------------
+// A `background-color` given on a slide becomes a dark tint of that colour,
+// and Reveal's dark-on-light text colours are swapped back to the palette.
+html.wp-dark .reveal .slide-background[data-wp-tint] .slide-background-content {
+  background-color: color-mix(in srgb, var(--wp-tint) 14%, var(--wp-bg)) !important;
+}
+
+html.wp-dark .reveal .slides section.has-light-background {
+  &,
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--wp-ink);
+  }
+  a,
+  a:hover {
+    color: var(--wp-salient);
+  }
+  code {
+    color: var(--wp-code);
+  }
+}
+
+// ---- Mode-specific content ------------------------------------------------
+// `![](plot.png){.invert-dark}`  – invert a black-on-transparent figure in dark mode
+// `[...]{.light-only}` / `[...]{.dark-only}` – show content in one mode only
+html.wp-dark .reveal .invert-dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+html:not(.wp-dark) .reveal .dark-only,
+html.wp-dark .reveal .light-only {
+  display: none !important;
+}
+
+// ---- Code ----------------------------------------------------------------
+.reveal pre,
+.reveal div.sourceCode,
+.reveal .column-output-location .column:first-of-type div.sourceCode {
+  background-color: var(--wp-subtle);
+  border-color: var(--wp-border);
+}
+
+.reveal pre.sourceCode,
+.reveal div.sourceCode {
+  border-radius: $border-radius;
+}
+
+.reveal pre code,
+.reveal pre.sourceCode code {
+  background-color: transparent;
+  color: var(--wp-ink);
+}
+
+.reveal code:not(pre code) {
+  color: var(--wp-code);
+  background-color: var(--wp-subtle);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+// ---- Code colours ------------------------------------------------------------
+// Light: Leuven (the Emacs theme), with the five tokens that fall below 4.5:1
+// on the code background deepened in the same hue. Dark: Catppuccin Mocha.
+// Both override the `highlight-style` Quarto inlines into the page, so code
+// follows the light/dark toggle. Keys are Pandoc's token classes.
+$wp-light-syntax: (
+  "kw": (#0000ff, normal), "cf": (#0000ff, normal), "im": (#0000ff, normal),
+  "dt": (#6434a3, normal), "at": (#6434a3, normal),
+  "bu": (#0062c4, normal), "ex": (#0062c4, normal),           // Leuven #006fe0
+  "fu": (#006699, normal), "in": (#006699, normal), "ot": (#006699, normal),
+  "va": (#ba36a5, normal),
+  "dv": (#bf3127, normal), "bn": (#bf3127, normal), "fl": (#bf3127, normal),
+  "cn": (#bf3127, normal), "sc": (#bf3127, normal),            // Leuven #d0372d
+  "st": (#008000, normal), "ch": (#008000, normal), "vs": (#008000, normal),
+  "ss": (#008000, normal),
+  "do": (#036a07, italic),
+  "co": (#6c6c65, italic), "an": (#6c6c65, italic), "cv": (#6c6c65, italic),  // Leuven #8d8d84
+  "pp": (#6b6b6b, normal),                                      // Leuven #808080
+  "op": (#2b2b2b, normal),
+  "al": (#cc0000, normal), "er": (#cc0000, normal), "wa": (#cc0000, normal),   // Leuven #ff0000
+);
+
+$wp-dark-syntax: (
+  "kw": (#cba6f7, normal), "cf": (#cba6f7, normal), "im": (#cba6f7, normal),   // mauve
+  "dt": (#f9e2af, normal), "at": (#f9e2af, normal),                           // yellow
+  "bu": (#f38ba8, normal), "ex": (#89b4fa, normal),                           // red, blue
+  "fu": (#89b4fa, normal),                                                     // blue
+  "va": (#cdd6f4, normal),                                                     // text
+  "dv": (#fab387, normal), "bn": (#fab387, normal), "fl": (#fab387, normal),   // peach
+  "cn": (#fab387, normal),
+  "st": (#a6e3a1, normal), "ch": (#a6e3a1, normal), "vs": (#a6e3a1, normal),   // green
+  "ss": (#a6e3a1, normal), "do": (#a6e3a1, italic),
+  "sc": (#f5c2e7, normal), "pp": (#f5c2e7, normal),                           // pink
+  "co": (#9399b2, italic), "an": (#9399b2, italic), "cv": (#9399b2, italic),   // overlay 2
+  "in": (#94e2d5, normal), "ot": (#94e2d5, normal),                           // teal
+  "op": (#89dceb, normal),                                                     // sky
+  "al": (#f38ba8, normal), "er": (#f38ba8, normal), "wa": (#f9e2af, normal),
+);
+
+html:not(.wp-dark) .reveal pre code,
+html:not(.wp-dark) .reveal code span {
+  color: #2b2b2b;
+}
+
+html.wp-dark .reveal pre code,
+html.wp-dark .reveal code span {
+  color: #cdd6f4;
+}
+
+@each $token, $spec in $wp-light-syntax {
+  html:not(.wp-dark) .reveal code span.#{$token} {
+    color: nth($spec, 1);
+    font-style: nth($spec, 2);
+  }
+}
+
+@each $token, $spec in $wp-dark-syntax {
+  html.wp-dark .reveal code span.#{$token} {
+    color: nth($spec, 1);
+    font-style: nth($spec, 2);
+  }
+}
+
+// ---- Tables ---------------------------------------------------------------
+.reveal table {
+  font-size: 0.7em;
+  // Plex's tabular figures: digits line up in columns.
+  font-variant-numeric: tabular-nums lining-nums;
+
+  th,
+  td {
+    border-color: var(--wp-border);
+    padding: 0.25em 0.5em;
+  }
+
+  // Header labels: smaller, faded and a little spaced, so the data rows lead.
+  th {
+    border-bottom: 2px solid var(--wp-ink);
+    padding-bottom: 0.45em;
+    vertical-align: bottom;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--wp-faded);
+  }
+}
+
+// ---- Blockquotes ----------------------------------------------------------
+.reveal blockquote {
+  width: auto;
+  margin: 1em 0;
+  padding: 0.4em 1em;
+  border-left: 5px solid var(--wp-salient);
+  background: var(--wp-subtle);
+  box-shadow: none;
+  font-style: normal;
+  color: var(--wp-ink);
+}
+
+// ---- Callouts ----------------------------------------------------------------
+// After Rougier: no fill, no icon, a thin left rule and a small title in the
+// callout's role colour; the body reads as ordinary text.
+$wp-callout-roles: (
+  "note": "salient",
+  "tip": "salient",
+  "warning": "popout",
+  "caution": "popout",
+  "important": "critical",
+);
+
+@each $type, $role in $wp-callout-roles {
+  .reveal div.callout.callout-#{$type} {
+    --wp-callout: var(--wp-#{$role});
+  }
+}
+
+// Quarto sets callouts to 0.7em (and simple callout bodies smaller still);
+// keep them a touch below body size so they read as asides, not footnotes.
+.reveal .slides section div.callout {
+  font-size: 0.85em;
+}
+
+.reveal div.callout {
+  margin: 0.8em 0 !important;
+  padding: 0.05em 0 0.05em 0.8em !important;
+  border: none !important;
+  border-left: 3px solid var(--wp-callout, var(--wp-salient)) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  .callout-icon-container,
+  .callout-icon {
+    display: none !important;
+  }
+
+  .callout-header,
+  .callout-title,
+  .callout-title-container {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .callout-title-container,
+  .callout-title p {
+    margin: 0 0 0.25em !important;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--wp-callout, var(--wp-salient)) !important;
+  }
+
+  .callout-body,
+  .callout-content,
+  .callout-body-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .callout-body,
+  .callout-content,
+  .callout-title {
+    font-size: 1em !important;
+  }
+
+  .callout-content p,
+  .callout-body p {
+    margin: 0.15em 0 !important;   // Reveal's paragraph margins leave a big gap under the title
+    color: var(--wp-ink);
+  }
+}
+
+// ---- Video ------------------------------------------------------------------
+// No black letterbox bars when a video's aspect ratio differs from its box.
+.reveal video,
+.reveal .video-js,
+.reveal .video-js .vjs-tech {
+  background: transparent !important;
+  object-fit: contain;
+}
+
+// ---- Small notes ---------------------------------------------------------------
+// `::: {.smaller}` blocks (sources, credits, fine print): small and faded.
+// (Quarto's own `.smaller` only works on whole slides: `## Title {.smaller}`.)
+.reveal div.smaller,
+.reveal p.smaller,
+.reveal span.smaller {
+  font-size: 0.75em;
+  line-height: 1.35;
+  color: var(--wp-faded);
+}
+
+// ---- Figure captions -----------------------------------------------------
+// Small, faded and left-aligned, so the caption recedes behind the figure.
+.reveal figure > figcaption,
+.reveal .quarto-figure figcaption,
+.reveal p.caption,
+.reveal .figure-caption {
+  margin-top: 0.4em;
+  font-size: 0.6em;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--wp-faded);
+}
+
+// ---- Citations -------------------------------------------------------------
+// Original colours (text in ink, linked year in salient), a step smaller than
+// the surrounding text so sources don't compete with the claims.
+.reveal .citation {
+  font-size: 0.82em;
+}
+
+// Captions are already small; don't shrink their citations again.
+.reveal figcaption .citation,
+.reveal .caption .citation {
+  font-size: inherit;
+}
+
+// ---- White figures in dark mode ------------------------------------------------
+// Paper figures (white backgrounds) glare on the dark slate: dim them a little
+// and round the corners. Themed figures, inverted ones and the logo are left alone.
+html.wp-dark .reveal .slides img:not(.wp-logo):not(.dark-only):not(.invert-dark) {
+  filter: brightness(0.88);
+  border-radius: 6px;
+}
+
+// ---- Footer, slide number, progress ---------------------------------------
+$wp-modeline-height: 40px;
+
+.reveal .footer {
+  color: var(--wp-faded);
+  font-size: 0.5em;
+}
+
+.reveal .slide-number {
+  font-family: $font-family-monospace;
+  font-size: 15px;
+  color: var(--wp-faded);
+  background: transparent;
+  right: 16px;
+  bottom: 0 !important; // Quarto positions it at 10px
+  height: $wp-modeline-height;
+  line-height: $wp-modeline-height;
+  padding: 0;
+
+  a {
+    color: inherit;
+    line-height: inherit;
+  }
+}
+
+.reveal .progress {
+  color: var(--wp-salient);
+  height: 2px;
+}
+
+// ---- Mode-line (`mode-line: true`) -----------------------------------------
+// ■ Talk title ┊ §2 Section            ◀ prev ┊ ↩ Contents ┊ next ▶   12/40
+.reveal.has-modeline > .footer {
+  display: none !important;
+}
+
+.reveal .wp-modeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: $wp-modeline-height;
+  padding: 0 110px 0 96px; // clear ☰ menu + mode toggle (left) and slide number (right)
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  border-top: 1px solid var(--wp-border);
+  font-family: $font-family-monospace;
+  font-size: 15px;
+  color: var(--wp-faded);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+  &.is-hidden {
+    opacity: 0;
+  }
+
+  &.nav-only {
+    border-top: none;
+    justify-content: center;
+  }
+
+  .ml-left,
+  .ml-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    min-width: 0;
+  }
+
+  .ml-block {
+    color: var(--wp-salient);
+  }
+
+  .ml-label {
+    color: var(--wp-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ml-sep {
+    color: var(--wp-border);
+  }
+
+  a {
+    color: var(--wp-salient);
+    text-decoration: none;
+    pointer-events: auto;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// The cat rides the mode-line rule, inside the bar: with the cat on, the bar
+// grows a lane above the text row and the rule moves down to the lane's
+// floor, so the cat never covers slide content. --wp-progress (0..1) is set
+// per slide by waveparticle-deck.js.
+$wp-cat-size: 22px;
+$wp-cat-lane: $wp-cat-size + 2px;
+
+.reveal.has-modeline-cat .wp-modeline {
+  box-sizing: border-box;
+  height: $wp-modeline-height + $wp-cat-lane;
+  padding-top: $wp-cat-lane;
+  border-top: none;
+  background-image: linear-gradient(var(--wp-border), var(--wp-border));
+  background-repeat: no-repeat;
+  background-position: 0 $wp-cat-lane;
+  background-size: 100% 1px;
+}
+
+.reveal .wp-modeline .wp-modeline-cat {
+  position: absolute;
+  top: $wp-cat-lane - $wp-cat-size;
+  left: calc(96px + var(--wp-progress, 0) * (100% - 96px - 110px - #{$wp-cat-size}));
+  width: $wp-cat-size;
+  height: $wp-cat-size;
+  margin: 0;
+  pointer-events: none;
+  transition: left 0.5s ease;
+}
+
+// The cat already shows progress; drop reveal.js's progress bar.
+.reveal.has-modeline-cat .progress {
+  display: none !important;
+}
+
+html.print-pdf .reveal .wp-modeline,
+html.reveal-print .reveal .wp-modeline {
+  display: none !important;
+}
+
+// Static footer on each PDF page (the mode-line can't repeat per page):
+// "■ label ┊ §2 Section" on the left, "n / N" on the right.
+.reveal .pdf-page .wp-print-footer {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: $font-family-monospace;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--wp-faded);
+  white-space: pre;
+
+  .pf-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    overflow: hidden;
+  }
+
+  .ml-block {
+    color: var(--wp-salient);
+  }
+}
+
+// Our footer carries the page count, so drop reveal.js's own.
+.reveal.has-print-footer .slide-number-pdf {
+  display: none !important;
+}
+
+// ---- Section numbers (`section-numbers: true`) ----------------------------
+.reveal .wp-number {
+  font-family: $font-family-monospace;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+// §2.3 above a slide title, sitting in the top margin so it costs no
+// vertical space on dense slides.
+.reveal .wp-number-slide {
+  position: absolute;
+  top: -1.9em;
+  left: 0;
+  margin: 0;
+  font-size: 0.45em;
+  color: var(--wp-salient);
+}
+
+// Section slides: a large faded numeral, set in the empty space to the right
+// of the title, like a chapter opener.
+.reveal .slide .wp-number-section {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: 6em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--wp-faded);
+  opacity: 0.3;   // translucent, so it adapts to tinted section backgrounds too
+  pointer-events: none;
+  user-select: none;
+}
+
+// ---- Mode toggle button ---------------------------------------------------
+// Quarto's ☰ slide menu (Tools: speaker view, PDF export, scroll view, ...)
+// sits bottom-left, centred on the mode-line; the mode toggle goes beside it.
+.reveal .slide-menu-button {
+  left: 8px !important;   // the menu plugin positions it at 8px/8px
+  bottom: 2px !important;
+
+  a,
+  a:hover,
+  .fas,
+  i {
+    color: var(--wp-faded) !important;
+  }
+}
+
+// Quarto draws ☰ as an SVG with the link colour baked in at compile time;
+// re-draw it as a mask filled with the current text colour so it follows the
+// faded tone in both modes.
+.reveal .slide-menu-button .fa-bars::before {
+  background-image: none !important;
+  background-color: currentColor;
+  $wp-menu-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>');
+  -webkit-mask: $wp-menu-icon center / contain no-repeat;
+  mask: $wp-menu-icon center / contain no-repeat;
+}
+
+html.wp-no-menu .reveal .wp-modeline {
+  padding-left: 56px;
+}
+
+html.wp-no-menu .wp-mode-toggle {
+  left: 12px;
+}
+
+.wp-mode-toggle {
+  position: fixed;
+  left: 50px;
+  bottom: 4px;
+  z-index: 40;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--wp-border);
+  border-radius: 50%;
+  background: var(--wp-bg);
+  color: var(--wp-faded);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.print-pdf .wp-mode-toggle {
+  display: none;
+}
+
+// ---- Reduced motion (`animations: false`, or the viewer's setting) ----------
+html.wp-no-motion,
+html.wp-no-motion * {
+  transition: none !important;
+  animation: none !important;
+}

@@ -1,0 +1,43 @@
+---
+title: "quarto-themes"
+subtitle: "Presentation themes for Quarto"
+format:
+  html:
+    toc: false
+    page-layout: article
+---
+
+## `waveparticle` for Reveal.js
+
+A calm, minimal presentation theme: IBM Plex Sans with JetBrains Mono accents,
+colour used for meaning, an Emacs-style mode-line, light and dark modes (press
+**D**), and no network access at presentation time.
+
+**[Open the demo deck →](examples/waveparticle/template.html)** ·
+[download it as PowerPoint](examples/waveparticle/template.pptx)
+
+| Light | Dark |
+|---|---|
+| ![](assets/gallery/title-light.png) | ![](assets/gallery/title-dark.png) |
+| ![](assets/gallery/colours-light.png) | ![](assets/gallery/colours-dark.png) |
+| ![](assets/gallery/figure-light.png) | ![](assets/gallery/figure-dark.png) |
+| ![](assets/gallery/maths-light.png) | ![](assets/gallery/maths-dark.png) |
+| ![](assets/gallery/section-light.png) | ![](assets/gallery/section-dark.png) |
+| ![](assets/gallery/closing-light.png) | ![](assets/gallery/closing-dark.png) |
+
+## Use it
+
+Start a new deck from the template:
+
+```bash
+quarto use template ShravanTata/quarto-themes
+```
+
+Or add the theme to an existing project and set `format: waveparticle-revealjs`:
+
+```bash
+quarto add ShravanTata/quarto-themes
+```
+
+Options, classes and the matching matplotlib style are documented in the
+[README](https://github.com/ShravanTata/quarto-themes#readme).

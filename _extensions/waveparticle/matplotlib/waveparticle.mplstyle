@@ -1,0 +1,91 @@
+# Matplotlib style for the `waveparticle` Quarto theme (light mode).
+# After Nicolas Rougier's guidance: minimal ink, colour only where it means
+# something, text the same typeface and size as the slides.
+# Use via waveparticle_mpl.use("light"), which also registers the bundled fonts.
+
+# ---- Figure: 8 x 4.5 in at 200 dpi = 1600 x 900 px, one full slide --------
+figure.figsize      : 8, 4.5
+figure.dpi          : 100
+savefig.dpi         : 200
+savefig.bbox        : tight
+savefig.pad_inches  : 0.1
+figure.facecolor    : fcfcfb
+savefig.facecolor   : fcfcfb
+figure.constrained_layout.use : True
+
+# ---- Text -------------------------------------------------------------------
+font.family         : sans-serif
+font.sans-serif     : IBM Plex Sans, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.monospace      : JetBrains Mono, Menlo, DejaVu Sans Mono
+font.size           : 14
+text.color          : 2b2b2b
+mathtext.fontset    : custom
+mathtext.rm         : IBM Plex Sans
+mathtext.it         : IBM Plex Sans:italic
+mathtext.bf         : IBM Plex Sans:bold
+mathtext.sf         : IBM Plex Sans
+mathtext.bfit       : IBM Plex Sans:italic
+mathtext.cal        : IBM Plex Sans:italic
+mathtext.tt         : JetBrains Mono
+
+# ---- Axes: left and bottom spines only, faded -------------------------------
+axes.facecolor      : fcfcfb
+axes.edgecolor      : 6b7280
+axes.linewidth      : 0.8
+axes.spines.top     : False
+axes.spines.right   : False
+axes.labelcolor     : 2b2b2b
+axes.labelsize      : 14
+axes.labelpad       : 6
+axes.titlesize      : 15
+axes.titleweight    : semibold
+axes.titlelocation  : left
+axes.titlepad       : 10
+axes.titlecolor     : 2b2b2b
+axes.grid           : False
+axes.axisbelow      : True
+axes.xmargin        : 0.02
+axes.ymargin        : 0.05
+
+# Colour-blind-safe categorical cycle (Okabe–Ito hues; validated with the
+# dataviz palette checks): blue, vermillion, bluish green, violet, reddish purple, ochre.
+# Adjacent series stay apart under protan/deutan simulation (ΔE ≥ 8) and the
+# first three are mutually distinct. Same order in both modes, so a series
+# keeps its hue when the deck switches mode. Critical red is not in the cycle.
+axes.prop_cycle     : cycler('color', ['2670c8', 'bb4c16', '00845f', '6b4fbf', 'b0568a', 'a26f00'])
+
+grid.color          : e6e5e0
+grid.linewidth      : 0.8
+grid.linestyle      : -
+
+# ---- Ticks: small, outward, faded -------------------------------------------
+xtick.direction     : out
+ytick.direction     : out
+xtick.major.size    : 4
+ytick.major.size    : 4
+xtick.minor.size    : 2
+ytick.minor.size    : 2
+xtick.major.width   : 0.8
+ytick.major.width   : 0.8
+xtick.color         : 6b7280
+ytick.color         : 6b7280
+xtick.labelcolor    : 6b7280
+ytick.labelcolor    : 6b7280
+xtick.labelsize     : 12
+ytick.labelsize     : 12
+
+# ---- Marks ------------------------------------------------------------------
+lines.linewidth     : 2
+lines.markersize    : 6
+lines.solid_capstyle: round
+patch.linewidth     : 0
+scatter.edgecolors  : face
+errorbar.capsize    : 0
+image.cmap          : viridis
+
+# ---- Legend: no frame, faded text -------------------------------------------
+legend.frameon      : False
+legend.fontsize     : 12
+legend.labelcolor   : 2b2b2b
+legend.handlelength : 1.5
+legend.borderaxespad: 0.2

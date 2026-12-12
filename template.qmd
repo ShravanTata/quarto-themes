@@ -1,0 +1,71 @@
+---
+title: "Talk title"
+subtitle: "One line that says what the talk is about"
+author:
+  - name: Shravan Tata Ramalingasetty
+    affiliation: Your Institution
+date: today
+format:
+  waveparticle-revealjs:
+    short-title: "Short title"   # shown in the mode-line
+    toc: true
+    toc-depth: 1
+    toc-title: Contents
+    section-nav: true            # ◀ prev ┊ ↩ Contents ┊ next ▶ in the mode-line
+    # base-font-size: 30         # smaller text for dense decks (default 36)
+    # theme-mode: dark           # light (default) | dark | auto; press D to switch
+  # waveparticle-pptx: default   # also export to PowerPoint (or: --to waveparticle-pptx)
+---
+
+# Motivation
+
+## The question
+
+- What is the problem, and why does it matter?
+- What is [the one thing]{.popout} the audience should remember?
+- [Context, citations and asides go in faded text.]{.faded}
+
+::: {.notes}
+Speaker notes: press S to open the speaker view.
+:::
+
+# Approach
+
+## Method
+
+:::: {.columns}
+::: {.column width="50%"}
+- Step one
+- Step two
+- Step three
+:::
+::: {.column width="50%"}
+<!-- A figure that follows light/dark mode, made with waveparticle_mpl.save_themed:
+![](figures/method.png){.themed} -->
+:::
+::::
+
+# Results
+
+## Main result
+
+<!-- ![](figures/result.png){.themed} -->
+
+- The result, stated as a sentence
+- [The caveat]{.critical}
+
+## {.statement}
+
+The single idea to take home.
+
+# Conclusions
+
+## Take-aways
+
+1. First
+2. Second
+3. Third
+
+## Thank you {.closing}
+
+Questions?
